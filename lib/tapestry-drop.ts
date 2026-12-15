@@ -1,8 +1,12 @@
-import { tapestryCollectionUrl } from "@/config/shops";
+import {
+  shopifyCatalogOrigin,
+  tapestryCollectionHandle,
+  tapestryCollectionUrl,
+} from "@/config/shops";
 import { catalogPrice, shopifyProductUrl } from "@/lib/shopify-tees";
 
 export const TAPESTRY_COLLECTION_JSON =
-  "https://hornshalosshop.myshopify.com/collections/crest-tapestries/products.json?limit=250";
+  `${shopifyCatalogOrigin()}/collections/${tapestryCollectionHandle}/products.json?limit=250`;
 
 /** Founder rule: upright crosses stay off the site until he decides. */
 export const EXCLUDED_TAPESTRY_HANDLES = [

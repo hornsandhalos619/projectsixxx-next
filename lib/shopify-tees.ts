@@ -1,7 +1,6 @@
-import { shopifyUrl } from "@/config/shops";
+import { shopifyCatalogOrigin, shopifyUrl } from "@/config/shops";
 
-export const SHOPIFY_PRODUCTS_JSON =
-  "https://hornshalosshop.myshopify.com/products.json";
+export const SHOPIFY_PRODUCTS_JSON = `${shopifyCatalogOrigin()}/products.json`;
 
 export type ShopifyCatalogProduct = {
   title: string;

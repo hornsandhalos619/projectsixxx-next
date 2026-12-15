@@ -1,4 +1,5 @@
 import { revalidatePath } from "next/cache";
+import { canonicalShopLink } from "@/config/shops";
 import {
   artists as seedArtists,
   isFeaturedArtist,
@@ -54,7 +55,7 @@ function asLinks(value: unknown): { label: string; href: string }[] {
       const label = String(data.label ?? "").trim();
       const href = String(data.href ?? "").trim();
       if (!label || !href) return null;
-      return { label, href };
+      return { label, href: canonicalShopLink(href) };
     })
     .filter((item): item is { label: string; href: string } => Boolean(item));
 }
@@ -68,7 +69,7 @@ function asWorks(value: unknown): Work[] {
     const title = String(data.title ?? "").trim();
     if (!title) continue;
     const media = data.mediaUrl || data.media_url ? String(data.mediaUrl ?? data.media_url) : "";
-    const href = data.href ? String(data.href).trim() : "";
+    const href = data.href ? canonicalShopLink(String(data.href).trim()) : "";
     const links = asLinks(data.links);
     works.push({
       title,

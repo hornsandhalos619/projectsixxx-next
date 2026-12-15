@@ -3,7 +3,7 @@ import { readFileSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 import { azazelGalleryUrl, houseSocials, site } from "../config/site";
-import { tapestryCollectionHandle, tapestryCollectionUrl } from "../config/shops";
+import { SHOPIFY_STOREFRONT_ORIGIN, tapestryCollectionHandle, tapestryCollectionUrl } from "../config/shops";
 
 const root = join(dirname(fileURLToPath(import.meta.url)), "..");
 
@@ -44,7 +44,7 @@ assert.ok(
 );
 
 const drop = tapestryCollectionUrl("home-hero");
-assert.ok(drop.includes(`/collections/${tapestryCollectionHandle}`));
+assert.ok(drop.startsWith(`${SHOPIFY_STOREFRONT_ORIGIN}/collections/${tapestryCollectionHandle}`));
 assert.ok(drop.includes("utm_source=projectsixxx"));
 assert.ok(drop.includes("utm_medium=referral"));
 assert.ok(drop.includes("utm_campaign=tapestry-drop"));

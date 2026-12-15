@@ -5,7 +5,15 @@ import { readFileSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 import { shopCategories } from "../config/affiliates";
-import { visibleOutboundShops, type OutboundShop } from "../config/shops";
+import {
+  RETIRED_SHOPIFY_HOST,
+  SHOPIFY_CATALOG_ORIGIN,
+  SHOPIFY_STOREFRONT_ORIGIN,
+  canonicalShopLink,
+  shopifyStorefrontOrigin,
+  visibleOutboundShops,
+  type OutboundShop,
+} from "../config/shops";
 import React from "react";
 import ShopPage, { metadata as shopMetadata } from "../app/shop/page";
 import { ShopCategoryTiles } from "../components/ShopCategoryTiles";
@@ -78,12 +86,22 @@ const fixture: ShopifyCatalogProduct[] = [
 async function main() {
   assert.equal(
     shopifyProductUrl("unbroken"),
-    "https://hornshalosshop.myshopify.com/products/unbroken",
+    `${SHOPIFY_STOREFRONT_ORIGIN}/products/unbroken`,
   );
   assert.equal(
     shopifyProductUrl("eternal-balance"),
-    "https://hornshalosshop.myshopify.com/products/eternal-balance",
+    `${SHOPIFY_STOREFRONT_ORIGIN}/products/eternal-balance`,
   );
+  assert.equal(
+    canonicalShopLink(`https://${RETIRED_SHOPIFY_HOST}/products/unbroken?utm_source=projectsixxx`),
+    `${SHOPIFY_STOREFRONT_ORIGIN}/products/unbroken?utm_source=projectsixxx`,
+  );
+  assert.equal(
+    shopifyStorefrontOrigin(`https://${RETIRED_SHOPIFY_HOST}/`),
+    SHOPIFY_STOREFRONT_ORIGIN,
+  );
+  assert.equal(SHOPIFY_PRODUCTS_JSON, `${SHOPIFY_CATALOG_ORIGIN}/products.json`);
+  assert.equal(SHOPIFY_PRODUCTS_JSON.includes(RETIRED_SHOPIFY_HOST), false);
   assert.equal(catalogPrice({ title: "X", handle: "x" }), null);
   assert.equal(catalogPrice({ title: "X", handle: "x", variants: [{ price: "35.00" }] }), "$35.00");
 
@@ -139,7 +157,7 @@ async function main() {
       id: "shopify",
       title: "Shopify",
       dek: "Primary.",
-      url: "https://hornshalosshop.myshopify.com/",
+      url: `${SHOPIFY_STOREFRONT_ORIGIN}/`,
       cta: "Enter Shopify store",
     },
     {

@@ -5,7 +5,12 @@ import { join } from "node:path";
 import { readFileSync } from "node:fs";
 import { dirname } from "node:path";
 import { fileURLToPath } from "node:url";
+import { RETIRED_SHOPIFY_HOST } from "@/config/shops";
 import { captureLead } from "@/lib/leads";
+
+const retiredAdminUrl = new RegExp(
+  `^https://${RETIRED_SHOPIFY_HOST.replace(/[.]/g, "\\.")}/admin/api/2026-10/graphql\\.json$`,
+);
 
 const root = join(dirname(fileURLToPath(import.meta.url)), "..");
 
@@ -117,7 +122,7 @@ await withEnv(
   {
     VERCEL: "1",
     SHOPIFY_ADMIN_ACCESS_TOKEN: "test-token",
-    SHOPIFY_SHOP: "hornshalosshop.myshopify.com",
+    SHOPIFY_SHOP: RETIRED_SHOPIFY_HOST,
     LEADS_ENDPOINT: undefined,
   },
   async () => {
@@ -146,7 +151,7 @@ await withEnv(
       assert.equal(result.persisted, true);
       assert.equal(result.via, "shopify");
       assert.equal(calls.length, 1);
-      assert.match(calls[0]!.url, /^https:\/\/hornshalosshop\.myshopify\.com\/admin\/api\/2026-10\/graphql\.json$/);
+      assert.match(calls[0]!.url, retiredAdminUrl);
       assert.equal(calls[0]!.token, "test-token");
       const input = calls[0]!.body.variables.input as {
         email: string;
@@ -167,7 +172,41 @@ await withEnv(
   {
     VERCEL: "1",
     SHOPIFY_ADMIN_ACCESS_TOKEN: "test-token",
-    SHOPIFY_SHOP: "hornshalosshop.myshopify.com",
+    SHOPIFY_SHOP: undefined,
+    LEADS_ENDPOINT: undefined,
+  },
+  async () => {
+    const calls: string[] = [];
+    const original = globalThis.fetch;
+    globalThis.fetch = (async (url: RequestInfo | URL, init?: RequestInit) => {
+      calls.push(String(url));
+      const body = JSON.parse(String(init?.body ?? "{}")) as { query: string };
+      if (body.query.includes("customerCreate")) {
+        return jsonResponse({
+          data: { customerCreate: { customer: { id: "gid://shopify/Customer/1" }, userErrors: [] } },
+        });
+      }
+      throw new Error("unexpected query");
+    }) as typeof fetch;
+    try {
+      const result = await captureLead({
+        email: "reader@example.com",
+        source: "join-the-house",
+        tag: "newsletter,projectsixxx-site",
+      });
+      assert.equal(result.via, "shopify");
+      assert.match(calls[0] ?? "", retiredAdminUrl);
+    } finally {
+      globalThis.fetch = original;
+    }
+  },
+);
+
+await withEnv(
+  {
+    VERCEL: "1",
+    SHOPIFY_ADMIN_ACCESS_TOKEN: "test-token",
+    SHOPIFY_SHOP: RETIRED_SHOPIFY_HOST,
     LEADS_ENDPOINT: undefined,
   },
   async () => {
