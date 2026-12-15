@@ -46,42 +46,15 @@ function landingMetadata(item: TapestryLanding): Metadata {
 }
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
-  try {
-    const { slug } = await params;
-    const item = await getTapestryLanding(slug);
-    if (!item) return { title: "Crest Tapestries" };
-    return landingMetadata(item);
-  } catch (error) {
-    const message = error instanceof Error ? error.message : "metadata failed";
-    return { title: "Crest Tapestries", description: message };
-  }
+  const { slug } = await params;
+  const item = await getTapestryLanding(slug);
+  if (!item) return { title: "Crest Tapestries" };
+  return landingMetadata(item);
 }
 
 export default async function TapestryLandingPage({ params }: Props) {
-  let slug = "";
-  try {
-    slug = (await params).slug;
-  } catch (error) {
-    const message = error instanceof Error ? `${error.name}: ${error.message}` : "params failed";
-    return (
-      <article className="shell">
-        <h1>Drop page failed</h1>
-        <p>{message}</p>
-      </article>
-    );
-  }
-  let items: TapestryLanding[] = [];
-  try {
-    items = await listTapestryLandings();
-  } catch (error) {
-    const message = error instanceof Error ? `${error.name}: ${error.message}\n${error.stack ?? ""}` : "landings failed";
-    return (
-      <article className="shell">
-        <h1>Drop page failed</h1>
-        <pre>{message}</pre>
-      </article>
-    );
-  }
+  const { slug } = await params;
+  const items = await listTapestryLandings();
   const item = items.find((entry) => entry.slug === slug);
   if (!item) notFound();
 

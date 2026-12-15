@@ -1,12 +1,9 @@
-import {
-  shopifyCatalogOrigin,
-  tapestryCollectionHandle,
-  tapestryCollectionUrl,
-} from "@/config/shops";
+import { tapestryCollectionUrl } from "@/config/shops";
 import { catalogPrice, shopifyProductUrl } from "@/lib/shopify-tees";
 
+/** Literal on purpose. A runtime-built URL makes static /drop/[slug] pages fail on Vercel. */
 export const TAPESTRY_COLLECTION_JSON =
-  `${shopifyCatalogOrigin()}/collections/${tapestryCollectionHandle}/products.json?limit=250`;
+  "https://08d5pq-je.myshopify.com/collections/crest-tapestries/products.json?limit=250";
 
 /** Founder rule: upright crosses stay off the site until he decides. */
 export const EXCLUDED_TAPESTRY_HANDLES = [

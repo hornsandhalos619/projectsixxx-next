@@ -89,7 +89,6 @@ Local `next dev` without those vars writes gitignored files under `data/`. That 
 | --- | --- |
 | `HORNS_AND_HALOS_URL` | External portal CTA |
 | `SHOPIFY_URL` | Customer-facing storefront. Default `https://hornsandhalos.projectsixxx.com`. A value on the retired myshopify host is rewritten onto that origin. |
-| `SHOPIFY_CATALOG_ORIGIN` | Public `products.json` host. Default `https://08d5pq-je.myshopify.com`. Not a customer link. |
 | `SPREADSHOP_URL` | Paused lane |
 | `SHOPIFY_ADMIN_ACCESS_TOKEN` | Saves Join the House and other list forms as Shopify customers (`write_customers`, `read_customers`). No charge on the current plan. Leave unset to use Supabase, Postgres, or Blob. |
 | `SHOPIFY_SHOP` | Admin API host for the token above. That token still belongs to `hornshalosshop.myshopify.com`. When unset, lead writes keep using that host. Do not point the old token at `08d5pq-je.myshopify.com`. |
