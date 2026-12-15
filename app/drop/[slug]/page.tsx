@@ -17,10 +17,8 @@ export const revalidate = 3600;
 
 type Props = { params: Promise<{ slug: string }> };
 
-export async function generateStaticParams() {
-  const items = await listTapestryLandings();
-  return items.map((item) => ({ slug: item.slug }));
-}
+// Render on demand, same as /drop. Prerendering this route during the Vercel
+// build turned every slug into a 500, including unknown ones.
 
 function landingMetadata(item: TapestryLanding): Metadata {
   const url = absoluteUrl(tapestryLandingPath(item.slug));
