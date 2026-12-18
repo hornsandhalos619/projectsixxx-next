@@ -1,3 +1,5 @@
+import { shopifyUrl } from "@/config/shops";
+
 export type ArtistStatus = "sample" | "house";
 
 export type Work = {
@@ -83,7 +85,7 @@ export const artists: Artist[] = [
       { label: "DeviantArt", href: "https://www.deviantart.com/hornsandhaloshouse" },
     ],
     store: [
-      { label: "Horns & Halos shop", href: "https://hornshalosshop.myshopify.com/" },
+      { label: "Horns & Halos shop", href: shopifyUrl },
     ],
     works: [
       {

@@ -88,10 +88,10 @@ Local `next dev` without those vars writes gitignored files under `data/`. That 
 | Name | Why |
 | --- | --- |
 | `HORNS_AND_HALOS_URL` | External portal CTA |
-| `SHOPIFY_URL` | Primary shop outbound (display-only on House console) |
+| `SHOPIFY_URL` | Customer-facing storefront. Default `https://hornsandhalos.projectsixxx.com`. A value on the retired myshopify host is rewritten onto that origin. |
 | `SPREADSHOP_URL` | Paused lane |
 | `SHOPIFY_ADMIN_ACCESS_TOKEN` | Saves Join the House and other list forms as Shopify customers (`write_customers`, `read_customers`). No charge on the current plan. Leave unset to use Supabase, Postgres, or Blob. |
-| `SHOPIFY_SHOP` | Optional `*.myshopify.com` host when `SHOPIFY_URL` is a custom domain. |
+| `SHOPIFY_SHOP` | Admin API host for the token above. That token still belongs to `hornshalosshop.myshopify.com`. When unset, lead writes keep using that host. Do not point the old token at `08d5pq-je.myshopify.com`. |
 | `LEADS_ENDPOINT` | Optional ESP forwarder. Used when the Shopify token is unset. |
 | `NEXT_PUBLIC_SHOW_FEATURED_ROSTER` | Homepage featured roster. Default off. Set `true` only after named collaborators approve. Each roster entry also needs `published: true`. |
 

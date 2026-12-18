@@ -2,6 +2,7 @@ import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
+import { SHOPIFY_STOREFRONT_ORIGIN } from "../config/shops";
 import {
   EXCLUDED_TAPESTRY_HANDLES,
   FLAGGED_TAPESTRY_HANDLES,
@@ -40,7 +41,7 @@ const stair = "project-sixxx-crest-tapestry-ix-the-endless-stair";
 
 const buy = tapestryBuyUrl(raven);
 assert.equal(tapestryLandingPath(raven), `/drop/${raven}`);
-assert.ok(buy.startsWith("https://hornshalosshop.myshopify.com/products/"));
+assert.ok(buy.startsWith(`${SHOPIFY_STOREFRONT_ORIGIN}/products/`));
 assert.ok(buy.includes(`/products/${raven}`));
 assert.ok(buy.includes("utm_source=projectsixxx"));
 assert.ok(buy.includes("utm_medium=referral"));
@@ -129,7 +130,7 @@ assert.ok(page.includes("FollowTheHouse"));
 assert.ok(!page.includes("/pages/contact"));
 assert.ok(!index.includes("/pages/contact"));
 assert.ok(index.includes('spot="home"'));
-assert.ok(index.includes("/drop/"));
+assert.ok(index.includes("tapestryLandingPath"), "drop index links each tapestry to its /drop landing");
 
 const sitemap = readFileSync(join(dirname(fileURLToPath(import.meta.url)), "./sitemap.ts"), "utf8");
 assert.ok(sitemap.includes('"/drop"'));

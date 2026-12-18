@@ -1,7 +1,7 @@
 import { shopifyUrl } from "@/config/shops";
 
-export const SHOPIFY_PRODUCTS_JSON =
-  "https://hornshalosshop.myshopify.com/products.json";
+/** Literal on purpose. A runtime-built URL makes static /drop/[slug] pages fail on Vercel. */
+export const SHOPIFY_PRODUCTS_JSON = "https://08d5pq-je.myshopify.com/products.json";
 
 export type ShopifyCatalogProduct = {
   title: string;

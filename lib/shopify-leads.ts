@@ -1,4 +1,4 @@
-import { shopifyUrl } from "@/config/shops";
+import { RETIRED_SHOPIFY_HOST, shopifyUrl } from "@/config/shops";
 
 const API_VERSION = "2026-10";
 
@@ -15,9 +15,11 @@ function adminHost(): string | undefined {
     const host = new URL(shopifyUrl).host;
     if (host.endsWith(".myshopify.com")) return host;
   } catch {
-    return undefined;
+    return RETIRED_SHOPIFY_HOST;
   }
-  return undefined;
+  // Customer links use the custom domain. The Admin token is still scoped to
+  // the retired shop until SHOPIFY_SHOP names the shop that issued a new token.
+  return RETIRED_SHOPIFY_HOST;
 }
 
 export function shopifyLeadConfigured(): boolean {
