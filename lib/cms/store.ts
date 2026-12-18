@@ -145,6 +145,8 @@ function revalidateJournal(record: Pick<CmsRecord, "stream" | "slug" | "category
   revalidateTag("journal-cms");
   revalidatePath("/journal");
   revalidatePath("/overmind/journal");
+  revalidatePath("/overmind/journal/rss.xml");
+  revalidatePath("/rss.xml");
   revalidatePath("/admin/journal");
   revalidatePath("/");
   if (record.stream === "overmind") {

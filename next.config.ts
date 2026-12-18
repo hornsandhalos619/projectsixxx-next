@@ -6,9 +6,21 @@ const nextConfig: NextConfig = {
   outputFileTracingIncludes: {
     "/sitemap.xml": ["./content/**/*"],
     "/overmind/journal/[slug]": ["./content/**/*"],
+    "/overmind/journal/rss.xml": ["./content/**/*"],
+    "/rss.xml": ["./content/**/*"],
   },
   async redirects() {
     return [
+      {
+        source: "/overmind",
+        destination: "/overmind/journal",
+        permanent: true,
+      },
+      {
+        source: "/feed.xml",
+        destination: "/overmind/journal/rss.xml",
+        permanent: true,
+      },
       {
         source: "/journal/overmind",
         destination: "/overmind/journal",
