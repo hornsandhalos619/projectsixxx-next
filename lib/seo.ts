@@ -20,6 +20,21 @@ export function absoluteUrl(path: string): string {
   return `${SITE_ORIGIN}${path.startsWith("/") ? path : `/${path}`}`;
 }
 
+/** Canonical Overmind Journal feed. Served at this path and at /rss.xml. */
+export const OVERMIND_RSS_PATH = "/overmind/journal/rss.xml";
+export const OVERMIND_RSS_TITLE = "Overmind Journal — Project SiXXX";
+
+export function overmindRssTypes(): NonNullable<Metadata["alternates"]>["types"] {
+  return {
+    "application/rss+xml": [
+      {
+        url: absoluteUrl(OVERMIND_RSS_PATH),
+        title: OVERMIND_RSS_TITLE,
+      },
+    ],
+  };
+}
+
 export function shareMetadata(
   path: string,
   extras: {
@@ -31,7 +46,7 @@ export function shareMetadata(
   const url = absoluteUrl(path);
   const type = extras.type ?? "website";
   return {
-    alternates: { canonical: url },
+    alternates: { canonical: url, types: overmindRssTypes() },
     openGraph: {
       type,
       url,

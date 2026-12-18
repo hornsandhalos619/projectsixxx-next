@@ -9,7 +9,7 @@ import {
   overmindJsonLd,
   publishedOvermindPosts,
 } from "@/lib/overmind-journal";
-import { shareMetadata } from "@/lib/seo";
+import { overmindRssTypes, shareMetadata } from "@/lib/seo";
 
 type Props = { params: Promise<{ slug: string }> };
 
@@ -31,7 +31,10 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
       description: post.teaser,
       type: "article",
     }),
-    alternates: { canonical: overmindCanonicalUrl(post.slug) },
+    alternates: {
+      canonical: overmindCanonicalUrl(post.slug),
+      types: overmindRssTypes(),
+    },
   };
 }
 
