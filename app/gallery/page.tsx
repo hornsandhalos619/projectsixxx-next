@@ -40,6 +40,25 @@ export default async function GalleryPage() {
           </Link>
         </div>
       </section>
+      <section className="card void-glass" aria-label="Local artists and custom art">
+        <p className="kicker">Open call</p>
+        <h2>Local Artists &amp; Custom Art</h2>
+        <p className="muted">
+          A separate lane for real local makers and custom pieces. Empty until
+          someone is approved. No invented roster.
+        </p>
+        <div className="cta-row">
+          <Link className="btn btn-house" href="/gallery/local">
+            Local Artists Gallery
+          </Link>
+          <Link className="btn" href="/gallery/local#custom-art">
+            Custom Art
+          </Link>
+          <Link className="btn" href="/submit">
+            Submit work
+          </Link>
+        </div>
+      </section>
       <div className="grid-2">
         {artists.filter((artist) => artist.slug !== "azazel").map((artist) => (
           <article className="card" key={artist.slug}>

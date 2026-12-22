@@ -25,11 +25,14 @@ export default function SchedulePage() {
         <label>
           Surface
           <select name="surface" defaultValue="web-design">
+            <option value="micro">Quick-hit micro-task ($15)</option>
+            <option value="pack">Small business pack ($50–$75)</option>
+            <option value="automation">Starter automation ($100–$150)</option>
             <option value="web-design">Web design</option>
             <option value="agentic-bots">Agentic bots</option>
             <option value="b2b">B2B</option>
             <option value="gallery">Gallery</option>
-            <option value="other">Other</option>
+            <option value="other">Other / scoped</option>
           </select>
         </label>
         <label>

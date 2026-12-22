@@ -117,7 +117,7 @@ export default async function HomePage() {
           <Link className="strip" href="/services">
             <span className="name">Services</span>
             <h2>Tech in the dark</h2>
-            <p>Web design and agentic bots.</p>
+            <p>AI, design, and automation from $15.</p>
           </Link>
         </div>
       </section>

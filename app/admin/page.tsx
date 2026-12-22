@@ -7,6 +7,7 @@ import {
   canSeeJournalAdmin,
   canSeeLibraryAdmin,
   canSeeShopAdmin,
+  canSeeSubmissionsAdmin,
 } from "@/config/roles";
 import { getViewer } from "@/lib/session";
 
@@ -59,6 +60,12 @@ export default async function AdminHubPage() {
           <Link className="card" href="/admin/house">
             <h2>House</h2>
             <p className="muted">Founder only. Grant Blog Admin and Shop Admin.</p>
+          </Link>
+        ) : null}
+        {canSeeSubmissionsAdmin(viewer.role) ? (
+          <Link className="card" href="/admin/submissions">
+            <h2>Submissions</h2>
+            <p className="muted">Incoming work from /submit. Review before listing.</p>
           </Link>
         ) : null}
       </div>
