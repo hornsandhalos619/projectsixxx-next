@@ -49,6 +49,9 @@ export function Footer() {
             Gallery
           </a>
           <Link href="/studio">Studio</Link>
+          <Link href="/services">Services</Link>
+          <Link href="/gallery/local">Local Artists</Link>
+          <Link href="/submit">Submissions</Link>
           <Link href="/contact">Contact</Link>
           <Link href="/schedule">Schedule</Link>
           <Link href="/legal/privacy">Privacy</Link>

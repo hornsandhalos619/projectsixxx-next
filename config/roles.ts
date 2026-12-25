@@ -114,6 +114,10 @@ export function canSeeLibraryAdmin(role: ViewerRole): boolean {
   return role === "founder";
 }
 
+export function canSeeSubmissionsAdmin(role: ViewerRole): boolean {
+  return role === "founder";
+}
+
 /** Homepage literature / quote / excerpt slots. Founder + Blog Admin. */
 export function canSeeHomepageAdmin(role: ViewerRole): boolean {
   return role === "founder" || role === "blog_admin";
@@ -126,6 +130,7 @@ export function canSeeAdminHub(role: ViewerRole): boolean {
     canSeeHouseAdmin(role) ||
     canSeeGalleryAdmin(role) ||
     canSeeLibraryAdmin(role) ||
+    canSeeSubmissionsAdmin(role) ||
     canSeeHomepageAdmin(role)
   );
 }
@@ -137,6 +142,7 @@ export function adminPathAllowed(pathname: string, role: ViewerRole): boolean {
     if (pathname.startsWith("/admin/house")) return canSeeHouseAdmin(role);
     if (pathname.startsWith("/admin/gallery")) return canSeeGalleryAdmin(role);
     if (pathname.startsWith("/admin/library")) return canSeeLibraryAdmin(role);
+    if (pathname.startsWith("/admin/submissions")) return canSeeSubmissionsAdmin(role);
     if (pathname.startsWith("/admin/homepage")) return canSeeHomepageAdmin(role);
     return canSeeAdminHub(role);
   }

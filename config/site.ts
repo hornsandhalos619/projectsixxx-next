@@ -43,8 +43,10 @@ export const primaryNav = [
   { href: "/journal", label: "Journal" },
   { href: "/library", label: "Library" },
   { href: "/gallery", label: "Gallery" },
+  { href: "/gallery/local", label: "Local Artists" },
   { href: "/shop", label: "Shop" },
   { href: "/services", label: "Services" },
+  { href: "/submit", label: "Submissions" },
 ] as const;
 
 export const journalTaxonomy = [

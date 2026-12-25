@@ -10,6 +10,7 @@ import {
   canSeeJournalAdmin,
   canSeeLibraryAdmin,
   canSeeShopAdmin,
+  canSeeSubmissionsAdmin,
 } from "@/config/roles";
 import { getViewer } from "@/lib/session";
 import { PrimaryNav, type NavItem } from "@/components/PrimaryNav";
@@ -47,6 +48,9 @@ export async function Header() {
   }
   if (canSeeHouseAdmin(viewer.role)) {
     items.push({ href: "/admin/house", label: "House" });
+  }
+  if (canSeeSubmissionsAdmin(viewer.role)) {
+    items.push({ href: "/admin/submissions", label: "Submissions desk" });
   }
 
   if (canSeeAccount(viewer.role)) {

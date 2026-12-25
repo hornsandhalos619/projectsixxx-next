@@ -14,6 +14,7 @@ Role-gated consoles under `/admin`. Wrong role is a public 404 (`notFound()`), n
 | `/admin/gallery` | Founder |
 | `/admin/library` | Founder |
 | `/admin/house` | Founder |
+| `/admin/submissions` | Founder |
 
 - Journal: create / edit / publish. Status `draft` or `published`. House and Overmind lanes. Public routes stay published-only.
 - House: list emails and roles. Grant or revoke `blog_admin` and `shop_admin`. Founder is never self-serve — only `FOUNDER_EMAILS`.
@@ -21,6 +22,7 @@ Role-gated consoles under `/admin`. Wrong role is a public 404 (`notFound()`), n
 - Homepage: quote / excerpt / literature slots.
 - Shop: affiliate product CRUD. Public outbound keeps `rel="sponsored nofollow"`.
 - Library: titles, sample paragraphs, homepage feature flags.
+- Submissions: incoming work from public `/submit`. Review only; listing stays a house decision.
 
 Seed MDX and config stay in the tree. Desk writes overlay that store and win on the same slug.
 
@@ -67,7 +69,7 @@ After changing `FOUNDER_EMAILS`, sign out and sign in again so the session re-se
 | `NEXT_PUBLIC_SUPABASE_ANON_KEY` | Anon key (documented; server prefers service role) |
 | `SUPABASE_SERVICE_ROLE_KEY` | Server writes. Never expose in HTML or client bundles. |
 
-Apply `supabase/migrations/0001_house_cms.sql` and `supabase/migrations/0002_house_accounts.sql` in the Supabase SQL editor. Then optional seed:
+Apply `supabase/migrations/0001_house_cms.sql`, `supabase/migrations/0002_house_accounts.sql`, `supabase/migrations/0004_house_leads.sql`, `supabase/migrations/0005_work_submissions.sql`, and `supabase/migrations/0006_local_artists.sql` in the Supabase SQL editor. Then optional seed:
 
 ```bash
 npx tsx scripts/seed-cms.ts
@@ -94,6 +96,34 @@ Local `next dev` without those vars writes gitignored files under `data/`. That 
 | `SHOPIFY_SHOP` | Admin API host for the token above. That token still belongs to `hornshalosshop.myshopify.com`. When unset, lead writes keep using that host. Do not point the old token at `08d5pq-je.myshopify.com`. |
 | `LEADS_ENDPOINT` | Optional ESP forwarder. Used when the Shopify token is unset. |
 | `NEXT_PUBLIC_SHOW_FEATURED_ROSTER` | Homepage featured roster. Default off. Set `true` only after named collaborators approve. Each roster entry also needs `published: true`. |
+
+### Local Artists Gallery (`/gallery/local`)
+
+Public lanes for real local artists and custom art. The seed lists in `lib/local-artists.ts` start empty on purpose. Do not invent names, pieces, prices, or testimonials.
+
+To add a real approved artist:
+
+1. Copy the EXAMPLE comment in `lib/local-artists.ts`.
+2. Fill only facts the artist approved. Set `lane: "local"` or `lane: "custom"`.
+3. Set `published: true` only after they approve public listing.
+4. Optional durable store: apply `supabase/migrations/0006_local_artists.sql`, then insert a `local_artists` row (`published = true`) and `local_artist_works` rows. Leave `price_note` empty unless the price is real.
+
+Until an entry is published, `/gallery/local` shows **Now Accepting Local Artists** and **Now Accepting Custom Art**, both pointing at `/submit`.
+
+### Services (`/services`)
+
+Public lineup for AI, automation, design, and digital work, starting at $15. Inquire at `6@projectsixxx.com` or `/schedule`. Small jobs are payable via Venmo business profile on delivery. No invented testimonials or case studies.
+
+### Work submissions (`/submit`)
+
+Public form at `/submit`. No new env vars. Notes persist in the first configured store:
+
+1. Supabase — apply `supabase/migrations/0005_work_submissions.sql`. Uses existing `NEXT_PUBLIC_SUPABASE_URL` and `SUPABASE_SERVICE_ROLE_KEY` (anon key also works for insert-only).
+2. `DATABASE_URL` or `POSTGRES_URL` — creates `work_submissions` if needed.
+3. `BLOB_READ_WRITE_TOKEN` — private JSON under `work-submissions/`.
+4. Local `next dev` writes gitignored `data/work-submissions.json`.
+
+On Vercel with none of those stores, the API returns 503 and the form says the house cannot keep the note. Founder reviews kept notes at `/admin/submissions`. Brand contact: `Hornsandhalos619@gmail.com`.
 
 ## Local
 
