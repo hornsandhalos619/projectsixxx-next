@@ -17,6 +17,28 @@ export default function AgenticBotsPage() {
           on this house means public-source literacy — never exploit how-tos.
         </p>
       </header>
+      <section className="card" aria-labelledby="ai-agent-file-fault-checker-title">
+        <h2 id="ai-agent-file-fault-checker-title">
+          Free tool: AI Agent File Fault Checker
+        </h2>
+        <p className="muted">
+          See what your website tells AI agents. Enter your domain to check its
+          AI-agent discovery files, skill checksums, DNS records, and API
+          catalog. You'll get a downloadable list of findings, each with a
+          suggested fix. Free to run on Apify; runs count toward the usage
+          included in your own Apify plan.
+        </p>
+        <div className="cta-row">
+          <a
+            className="btn btn-house"
+            href="https://apify.com/hornsandhalos/ai-agent-file-checker"
+            rel="noopener noreferrer"
+            target="_blank"
+          >
+            Check your site with AI Agent File Fault Checker
+          </a>
+        </div>
+      </section>
       <div className="cta-row">
         <Link className="btn btn-house" href="/schedule">
           Schedule
