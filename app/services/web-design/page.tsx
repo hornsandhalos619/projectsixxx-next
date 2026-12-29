@@ -17,7 +17,7 @@ export default function WebDesignPage() {
           that do not collapse into a template.
         </p>
       </header>
-      <p className="muted">Shell for G3. Scope, rate, and timeline live on the schedule form — no fake checkout.</p>
+      <p className="muted">Scope, rate, and timeline live on the schedule form. There is no pretend checkout.</p>
       <div className="cta-row">
         <Link className="btn btn-house" href="/schedule">
           Schedule

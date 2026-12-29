@@ -20,7 +20,7 @@ export const defaultHomepageSlots: HomepageSlot[] = [
   {
     slot: "literature",
     title: "Reading room",
-    body: "On-site samples. No fake checkout.",
+    body: "On-site samples you can read here.",
     attribution: "Library",
     href: "/library",
     enabled: true,

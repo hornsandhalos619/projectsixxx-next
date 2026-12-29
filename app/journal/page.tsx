@@ -22,7 +22,7 @@ export default async function JournalIndexPage() {
       <header className="page-head">
         <p className="kicker">Journal</p>
         <h1>The cut we keep</h1>
-        <p className="lede">Taxonomy is sterile. The sentences are not.</p>
+        <p className="lede">The shelves stay plain. The sentences carry the night.</p>
       </header>
 
       <section>

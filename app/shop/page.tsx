@@ -12,7 +12,7 @@ import { shareMetadata } from "@/lib/seo";
 
 const title = "Shop";
 const description =
-  "Horns & Halos gothic tribal streetwear, open on Shopify, plus the house affiliate shelves. HORNS UP / HALOS ON™. Est. in Darkness.";
+  "The Horns & Halos shop, plus the tool shelves that stay on this site. HORNS UP / HALOS ON™. Est. in Darkness.";
 
 export const metadata: Metadata = {
   title,
@@ -32,7 +32,7 @@ export default async function ShopPage() {
         <p className="kicker">Shop</p>
         <h1>Horns &amp; Halos shop</h1>
         <p className="lede">
-          Primary door is Shopify. Affiliate shelves stay on this hub.
+          The house shop is open. The tool shelves stay on this site.
         </p>
         <AffiliateDisclosure />
         <div className="cta-row" style={{ marginTop: "1.25rem" }}>
@@ -42,7 +42,7 @@ export default async function ShopPage() {
             rel="noopener noreferrer"
             target="_blank"
           >
-            Enter Shopify store
+            Enter Horns & Halos
           </a>
         </div>
       </header>
@@ -85,7 +85,7 @@ export default async function ShopPage() {
             rel="noopener noreferrer"
             target="_blank"
           >
-            Enter Shopify store
+            Enter Horns & Halos
           </a>
         </div>
       </section>
@@ -95,14 +95,14 @@ export default async function ShopPage() {
         <div className="grid-2">
           <article className="card void-glass">
             <p className="kicker">Lane 01</p>
-            <h2>Affiliate catalog</h2>
+            <h2>The tool shelves</h2>
             <p className="muted">
-              Guitars, synths, tablets, art supplies, computer gear — SEO
-              landings, belief copy, then a merchant door. Leads welcome.
+              Guitars, synths, tablets, art supplies, and computer gear we
+              actually use. Each shelf leads to the merchant who carries it.
             </p>
             <div className="cta-row">
               <Link className="btn btn-ember" href="#affiliate-shelves">
-                Browse affiliates
+                Browse the shelves
               </Link>
             </div>
           </article>
@@ -128,8 +128,8 @@ export default async function ShopPage() {
         </div>
       </section>
 
-      <section className="section" id="affiliate-shelves" aria-label="Affiliate shelves">
-        <p className="kicker">Affiliate shelves</p>
+      <section className="section" id="affiliate-shelves" aria-label="The tool shelves">
+        <p className="kicker">The tool shelves</p>
         <h2>Tools that earn a place</h2>
         <ShopCategoryTiles cardClassName="card void-glass" />
       </section>

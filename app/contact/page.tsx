@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 
 export const metadata: Metadata = {
   title: "Contact",
-  description: "Write the house. No fake payments.",
+  description: "Write the house. A note, then a reply.",
 };
 
 export default function ContactPage() {
@@ -11,7 +11,7 @@ export default function ContactPage() {
       <header className="page-head">
         <p className="kicker">Contact</p>
         <h1>Write the house</h1>
-        <p className="lede">A form. Not a checkout. We will not invent a charge.</p>
+        <p className="lede">Send a note. We will write back.</p>
       </header>
       <form className="form" action="/contact" method="post">
         <label>

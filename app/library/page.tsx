@@ -5,7 +5,7 @@ import { listLibraryTitles } from "@/lib/titles/store";
 import { shareMetadata } from "@/lib/seo";
 
 const title = "Library";
-const description = "On-site e-book store and reading library. Titles you can read on the site.";
+const description = "The reading room. On-site samples you can read here.";
 
 export const metadata: Metadata = {
   title,
@@ -23,8 +23,8 @@ export default async function LibraryIndexPage() {
         <p className="kicker">Library</p>
         <h1>Reading room</h1>
         <p className="lede">
-          Sterile catalog. On-site samples you can read here. No Stripe. No fake
-          checkout — commerce waits for a real door.
+          The catalog is plain. The samples are here to be read. There is no
+          pretend checkout on this shelf.
         </p>
       </header>
       <div className="grid-2">

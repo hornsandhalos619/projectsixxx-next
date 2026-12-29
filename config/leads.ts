@@ -14,9 +14,9 @@ export const SOFT_LAUNCH_TAG = "soft-launch-password";
 export const SEND_OPEN_DOOR = true;
 
 export const SOFT_LAUNCH_COPY = {
-  label: "Get shop updates",
+  label: "One letter per drop",
   button: "Enter the circle",
-  success: "Received. The shop is open when you are.",
+  success: "You're on the list. The shop is open when you are.",
   successCta: "Open the shop",
   welcomeSubject: "Horns & Halos is open",
   welcomePreheader: "R001 is live. No countdown.",

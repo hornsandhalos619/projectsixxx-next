@@ -73,10 +73,10 @@ export const spreadshopUrl = (process.env.SPREADSHOP_URL ?? "").trim();
 export const outboundShops: OutboundShop[] = [
   {
     id: "shopify",
-    title: "Shopify",
-    dek: "R001 door for Horns & Halos merch. Primary.",
+    title: "Horns & Halos",
+    dek: "The house shop is open. Release 001 and the crest tapestries live here.",
     url: shopifyUrl,
-    cta: "Enter Shopify store",
+    cta: "Enter Horns & Halos",
   },
   {
     id: "spreadshop",

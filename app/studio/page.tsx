@@ -3,7 +3,7 @@ import Link from "next/link";
 
 export const metadata: Metadata = {
   title: "Studio",
-  description: "House marketing kit — ad concepts and HeyGen script stubs. Not homepage spam.",
+  description: "Five ad concepts and three voice scripts for house use. This room stays off the front door.",
 };
 
 const adConcepts = [
@@ -21,7 +21,7 @@ const adConcepts = [
   },
   {
     title: "Wearable silver",
-    body: "One garment, one body. Silver metal language for Horns & Halos. Outbound only when SHOPIFY_URL is live.",
+    body: "One garment, one body. Silver metal language for Horns & Halos. Send people to the house shop.",
   },
   {
     title: "Public light",
@@ -49,10 +49,10 @@ export default function StudioPage() {
     <div className="shell">
       <header className="page-head">
         <p className="kicker">Studio</p>
-        <h1>House marketing kit</h1>
+        <h1>Spots and scripts</h1>
         <p className="lede">
-          Five ad concepts and three HeyGen script stubs for house use. Kept off
-          the homepage on purpose — Vein Art house-first stays intact.
+          Five ad concepts and three voice scripts for house use. This room
+          stays off the front door on purpose.
         </p>
       </header>
 
@@ -69,7 +69,7 @@ export default function StudioPage() {
       </section>
 
       <section className="section">
-        <p className="kicker">HeyGen scripts</p>
+        <p className="kicker">Voice scripts</p>
         <div className="grid-2">
           {heygenScripts.map((s) => (
             <article className="card" key={s.title}>

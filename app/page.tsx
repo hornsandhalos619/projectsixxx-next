@@ -64,7 +64,7 @@ export default async function HomePage() {
               rel="noopener noreferrer"
               target="_blank"
             >
-              Shop the drop
+              See the tapestries
             </a>
           </div>
           <FollowTheHouse spot="home" />
@@ -102,7 +102,7 @@ export default async function HomePage() {
           <Link className="strip" href="/library">
             <span className="name">Library</span>
             <h2>Reading room</h2>
-            <p>On-site samples. No fake checkout.</p>
+            <p>On-site samples you can read here.</p>
           </Link>
           <Link className="strip" href="/gallery">
             <span className="name">Gallery</span>
@@ -112,7 +112,7 @@ export default async function HomePage() {
           <a className="strip" href={shopifyUrl} rel="noopener noreferrer" target="_blank">
             <span className="name">Shop</span>
             <h2>Horns & Halos</h2>
-            <p>Shopify store — R001 live. Open now.</p>
+            <p>The house shop is open. Release 001 lives here.</p>
           </a>
           <Link className="strip" href="/services">
             <span className="name">Services</span>
@@ -236,7 +236,7 @@ export default async function HomePage() {
           <p className="kicker">The store</p>
           <h2>Horns & Halos store</h2>
           <p className="muted">
-            The store is open on Shopify. Affiliate shelves stay on the house hub.
+            The house shop is open. The tool shelves stay on this site.
           </p>
           {/* Quiet category teasers only. Category tiles stay on the house front. */}
           <ShopCategoryTiles />
@@ -247,10 +247,10 @@ export default async function HomePage() {
               rel="noopener noreferrer"
               target="_blank"
             >
-              Enter Shopify store
+              Enter Horns & Halos
             </a>
             <Link className="btn btn-house" href="/shop">
-              House shop hub
+              Tools and shelves
             </Link>
           </div>
         </div>
