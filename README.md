@@ -147,3 +147,5 @@ npm run build
 **[AI Agent File Fault Checker](https://apify.com/hornsandhalos/ai-agent-file-checker)** finds faults in the files a website publishes for AI agents. It checks ARD manifests, auth.md, Agent Skills indexes and SHA-256 checksums, DNS-AID records, and RFC 9727 API catalogs. It also flags machine-file addresses that return HTML and files that disagree, with a suggested fix for each finding.
 
 It is free to run on Apify. Runs count toward the platform usage included in your own Apify plan.
+
+Found this useful? [Leave a tip for Project Sixxx](https://buy.stripe.com/3cIcN695u5ft5d4a0L0RG01).
