@@ -38,6 +38,16 @@ export default function AgenticBotsPage() {
             Check your site with AI Agent File Fault Checker
           </a>
         </div>
+        <p className="muted">
+          Found this useful?{" "}
+          <a
+            href="https://buy.stripe.com/3cIcN695u5ft5d4a0L0RG01"
+            rel="noopener noreferrer"
+            target="_blank"
+          >
+            Leave a tip for Project Sixxx
+          </a>
+        </p>
       </section>
       <div className="cta-row">
         <Link className="btn btn-house" href="/schedule">
