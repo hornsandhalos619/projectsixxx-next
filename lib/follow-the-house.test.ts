@@ -32,7 +32,7 @@ assert.ok(!component.includes("utm_"));
 
 const home = read("app/page.tsx");
 assert.ok(home.includes('spot="home"'));
-assert.ok(home.includes("Shop the drop"));
+assert.ok(home.includes("See the tapestries"));
 assert.ok(home.includes('tapestryCollectionUrl("home-hero")'));
 assert.ok(
   home.includes("A house within darkness that gleams in the light."),

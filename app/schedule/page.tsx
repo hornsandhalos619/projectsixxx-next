@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 
 export const metadata: Metadata = {
   title: "Schedule",
-  description: "Book a conversation. Form only. No fake payments.",
+  description: "Book a conversation. Tell us the work, and we will answer with time.",
 };
 
 export default function SchedulePage() {
@@ -10,8 +10,8 @@ export default function SchedulePage() {
     <div className="shell">
       <header className="page-head">
         <p className="kicker">Schedule</p>
-        <h1>A conversation, not a cart</h1>
-        <p className="lede">Tell us the work. We will answer with time. No payments on this page.</p>
+        <h1>A conversation</h1>
+        <p className="lede">Tell us the work. We will answer with time.</p>
       </header>
       <form className="form">
         <label>

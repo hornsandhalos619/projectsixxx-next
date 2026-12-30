@@ -6,11 +6,11 @@ export function TeeEditorial({ tees }: { tees: ShopifyTeeCard[] }) {
   if (tees.length === 0) return null;
 
   return (
-    <section className="section" aria-label="R001 tee editorial">
+    <section className="section" aria-label="Release 001, worn">
       <p className="kicker">R001</p>
-      <h2>Tee editorial</h2>
+      <h2>Release 001, worn</h2>
       <p className="muted">
-        Ghost-mannequin lookbook plates. Primary money door is Shopify.
+        The first chapter cut for the body. Open a plate to see it in the house shop.
       </p>
       <div className="grid-tees" style={{ marginTop: "1.25rem" }}>
         {tees.map((tee) => (
@@ -52,7 +52,7 @@ export function TeeEditorial({ tees }: { tees: ShopifyTeeCard[] }) {
           rel="noopener noreferrer"
           target="_blank"
         >
-          Enter Shopify store
+          Enter Horns & Halos
         </a>
       </div>
     </section>
