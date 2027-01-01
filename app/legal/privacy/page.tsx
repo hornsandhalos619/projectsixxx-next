@@ -1,6 +1,12 @@
 import type { Metadata } from "next";
+import { shareMetadata } from "@/lib/seo";
 
-export const metadata: Metadata = { title: "Privacy" };
+const title = "Privacy";
+
+export const metadata: Metadata = {
+  title,
+  ...shareMetadata("/legal/privacy", { title }),
+};
 
 export default function PrivacyPage() {
   return (

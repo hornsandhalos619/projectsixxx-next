@@ -1,9 +1,14 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import { shareMetadata } from "@/lib/seo";
+
+const title = "Agentic bots";
+const description = "Constrained agents. House rules. No unauthorized-access theater.";
 
 export const metadata: Metadata = {
-  title: "Agentic bots",
-  description: "Constrained agents. House rules. No unauthorized-access theater.",
+  title,
+  description,
+  ...shareMetadata("/services/agentic-bots", { title, description }),
 };
 
 export default function AgenticBotsPage() {

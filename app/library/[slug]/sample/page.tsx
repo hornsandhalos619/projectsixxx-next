@@ -3,6 +3,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { allLibraryWorks } from "@/lib/library";
 import { getLibraryTitle } from "@/lib/titles/store";
+import { shareMetadata } from "@/lib/seo";
 
 type Props = { params: Promise<{ slug: string }> };
 
@@ -14,7 +15,15 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { slug } = await params;
   const work = await getLibraryTitle(slug);
   if (!work) return { title: "Sample" };
-  return { title: `Sample — ${work.title}`, description: work.dek };
+  const title = `Sample — ${work.title}`;
+  return {
+    title,
+    description: work.dek,
+    ...shareMetadata(`/library/${work.slug}/sample`, {
+      title,
+      description: work.dek,
+    }),
+  };
 }
 
 export default async function LibrarySamplePage({ params }: Props) {

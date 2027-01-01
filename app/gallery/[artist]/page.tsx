@@ -5,6 +5,7 @@ import { ArtistPageView } from "@/components/ArtistPageView";
 import { isPublishedArtist, publishedArtists } from "@/lib/artists";
 import { artistPageCopy } from "@/lib/gallery/page-copy";
 import { getArtist } from "@/lib/gallery/store";
+import { shareMetadata } from "@/lib/seo";
 
 type Props = { params: Promise<{ artist: string }> };
 
@@ -25,6 +26,10 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   return {
     title: artist.name,
     description: artist.bio,
+    ...shareMetadata(`/gallery/${artist.slug}`, {
+      title: artist.name,
+      description: artist.bio,
+    }),
     ...(!isPublishedArtist(artist) ? { robots: { index: false, follow: false } } : {}),
   };
 }

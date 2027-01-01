@@ -1,11 +1,16 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { linkShelves } from "@/lib/links";
+import { shareMetadata } from "@/lib/seo";
+
+const title = "Links";
+const description =
+  "Community and research resource hub. Homeless-support links and public-source literacy — no exploit how-tos.";
 
 export const metadata: Metadata = {
-  title: "Links",
-  description:
-    "Community and research resource hub. Homeless-support links and public-source literacy — no exploit how-tos.",
+  title,
+  description,
+  ...shareMetadata("/links", { title, description }),
 };
 
 export default function LinksPage() {

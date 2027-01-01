@@ -40,6 +40,9 @@ export function Footer() {
         <nav className="nav nav--footer" aria-label="Legal">
           <Link href="/overmind/journal">Overmind</Link>
           <Link href="/links">Links</Link>
+          <a href="https://reviews.projectsixxx.com" rel="noopener noreferrer" target="_blank">
+            Reviews
+          </a>
           <Link href="/library">Library</Link>
           <span className="footer-amazon">
             <Link href="/picks">Amazon</Link>

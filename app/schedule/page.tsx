@@ -1,8 +1,13 @@
 import type { Metadata } from "next";
+import { shareMetadata } from "@/lib/seo";
+
+const title = "Schedule";
+const description = "Book a conversation. Tell us the work, and we will answer with time.";
 
 export const metadata: Metadata = {
-  title: "Schedule",
-  description: "Book a conversation. Tell us the work, and we will answer with time.",
+  title,
+  description,
+  ...shareMetadata("/schedule", { title, description }),
 };
 
 export default function SchedulePage() {

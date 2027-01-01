@@ -1,5 +1,7 @@
+import type { Metadata } from "next";
 import Link from "next/link";
 import { azazelGalleryUrl, site } from "@/config/site";
+import { shareMetadata } from "@/lib/seo";
 import { duality, portalArt } from "@/config/duality";
 import { housePillars } from "@/config/pillars";
 import { Manifesto } from "@/components/Manifesto";
@@ -13,6 +15,17 @@ import { ShopCategoryTiles } from "@/components/ShopCategoryTiles";
 import { FollowTheHouse } from "@/components/FollowTheHouse";
 import { shopifyUrl, tapestryCollectionUrl } from "@/config/shops";
 import { listFeaturedLibrary } from "@/lib/titles/store";
+
+const defaultTitle = `${site.name} — ${site.mood}`;
+
+export const metadata: Metadata = {
+  title: { absolute: defaultTitle },
+  description: site.description,
+  ...shareMetadata("/", {
+    title: defaultTitle,
+    description: site.description,
+  }),
+};
 
 export default async function HomePage() {
   const showRoster = isFeaturedRosterEnabled();

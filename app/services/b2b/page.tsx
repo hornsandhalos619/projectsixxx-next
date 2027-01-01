@@ -1,9 +1,14 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import { shareMetadata } from "@/lib/seo";
+
+const title = "B2B";
+const description = "B2B engagements. Abacus Films, Oakwood-Residential.";
 
 export const metadata: Metadata = {
-  title: "B2B",
-  description: "B2B engagements. Abacus Films, Oakwood-Residential.",
+  title,
+  description,
+  ...shareMetadata("/services/b2b", { title, description }),
 };
 
 export default function B2BPage() {

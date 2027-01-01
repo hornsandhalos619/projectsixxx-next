@@ -1,9 +1,15 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import { shareMetadata } from "@/lib/seo";
+
+const title = "Studio";
+const description =
+  "Five ad concepts and three voice scripts for house use. This room stays off the front door.";
 
 export const metadata: Metadata = {
-  title: "Studio",
-  description: "Five ad concepts and three voice scripts for house use. This room stays off the front door.",
+  title,
+  description,
+  ...shareMetadata("/studio", { title, description }),
 };
 
 const adConcepts = [

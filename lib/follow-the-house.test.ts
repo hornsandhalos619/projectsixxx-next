@@ -31,6 +31,7 @@ assert.ok(!/instagram|tiktok|pinterest|youtube|threads/i.test(component));
 assert.ok(!component.includes("utm_"));
 
 const home = read("app/page.tsx");
+assert.ok(home.includes('shareMetadata("/"'), "homepage must keep its own canonical");
 assert.ok(home.includes('spot="home"'));
 assert.ok(home.includes("See the tapestries"));
 assert.ok(home.includes('tapestryCollectionUrl("home-hero")'));
@@ -58,8 +59,11 @@ const journal = read("app/journal/page.tsx");
 assert.ok(journal.includes('shareMetadata("/journal"'));
 
 const layout = read("app/layout.tsx");
-assert.ok(layout.includes('shareMetadata("/"'));
 assert.ok(layout.includes("site.description"));
+assert.ok(
+  !layout.includes("alternates:"),
+  "root layout must not set a homepage canonical that children inherit",
+);
 
 const css = read("app/globals.css");
 assert.ok(css.includes(".follow-house"));

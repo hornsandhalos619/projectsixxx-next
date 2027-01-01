@@ -4,6 +4,7 @@ import { AffiliateDisclosure } from "@/components/AffiliateDisclosure";
 import { isFounderPick, outboundUrl, publishedProducts } from "@/config/affiliates";
 import { getPublishedAffiliateProduct } from "@/lib/affiliates/store";
 import { EmailCapture } from "@/components/EmailCapture";
+import { shareMetadata } from "@/lib/seo";
 
 type Props = { params: Promise<{ category: string; slug: string }> };
 
@@ -15,7 +16,14 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { category, slug } = await params;
   const product = await getPublishedAffiliateProduct(category, slug);
   if (!product) return { title: "Shop" };
-  return { title: product.name, description: product.dek };
+  return {
+    title: product.name,
+    description: product.dek,
+    ...shareMetadata(`/shop/${product.category}/${product.slug}`, {
+      title: product.name,
+      description: product.dek,
+    }),
+  };
 }
 
 export default async function ProductPage({ params }: Props) {
