@@ -38,7 +38,7 @@ export type AmazonSection = {
   picks: AmazonPick[];
 };
 
-export const TIER_CHECKED_AT = "2026-11-04";
+export const TIER_CHECKED_AT = "2026-12-18";
 
 export const TIER_DEFS = [
   { id: "under-10", title: "Under $10", dek: "Small doors into the house.", max: 10 },
@@ -61,7 +61,7 @@ export function tierIdForPrice(price: number): AmazonTierId {
 }
 
 /**
- * Live picks with a checked price (rechecked 2026-11-04 PT, one dp page at a time).
+ * Live picks with a checked price (rechecked 2026-12-18 PT, one dp page at a time).
  * Held off the page until a price lands: B074274RH9, B0105VZ4GI, 0345337662.
  */
 export const amazonPicks: AmazonPick[] = [
@@ -71,7 +71,7 @@ export const amazonPicks: AmazonPick[] = [
     lane: "Horns",
     theme: "Candlelight",
     note: "Tall, smokeless black tapers sized for a candelabra.",
-    tierPrice: 12.95,
+    tierPrice: 6.95,
     checkedAt: TIER_CHECKED_AT,
   },
   {
@@ -116,7 +116,7 @@ export const amazonPicks: AmazonPick[] = [
     lane: "Halos",
     theme: "Silver and gold",
     note: "Fine gold over sterling, in lengths from 14 to 26 inches.",
-    tierPrice: 16.14,
+    tierPrice: 15.19,
     checkedAt: TIER_CHECKED_AT,
   },
   {
@@ -143,7 +143,7 @@ export const amazonPicks: AmazonPick[] = [
     lane: "Horns",
     theme: "Chess and the desk",
     note: "One black surface from keyboard to mouse.",
-    tierPrice: 17.99,
+    tierPrice: 19.99,
     checkedAt: TIER_CHECKED_AT,
   },
   {
@@ -156,12 +156,21 @@ export const amazonPicks: AmazonPick[] = [
     checkedAt: TIER_CHECKED_AT,
   },
   {
+    asin: "B0D7RL7SBW",
+    name: "Gothic crow tealight lamp",
+    lane: "Horns",
+    theme: "Candlelight",
+    note: "Black resin raven holding a tealight lantern for shelf or mantel.",
+    tierPrice: 29.99,
+    checkedAt: TIER_CHECKED_AT,
+  },
+  {
     asin: "B00IFWO7VI",
     name: "CHH black and frosted glass chess set",
     lane: "Both",
     theme: "Chess and the desk",
     note: "Black and frosted glass pieces on a mirror board.",
-    tierPrice: 44.99,
+    tierPrice: 46.99,
     checkedAt: TIER_CHECKED_AT,
   },
   {
