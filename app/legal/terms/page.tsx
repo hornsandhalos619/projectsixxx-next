@@ -1,6 +1,12 @@
 import type { Metadata } from "next";
+import { shareMetadata } from "@/lib/seo";
 
-export const metadata: Metadata = { title: "Terms" };
+const title = "Terms";
+
+export const metadata: Metadata = {
+  title,
+  ...shareMetadata("/legal/terms", { title }),
+};
 
 export default function TermsPage() {
   return (

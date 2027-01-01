@@ -1,9 +1,14 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import { shareMetadata } from "@/lib/seo";
+
+const title = "Web design";
+const description = "House web design — haunting atmosphere over sterile IA.";
 
 export const metadata: Metadata = {
-  title: "Web design",
-  description: "House web design — haunting atmosphere over sterile IA.",
+  title,
+  description,
+  ...shareMetadata("/services/web-design", { title, description }),
 };
 
 export default function WebDesignPage() {

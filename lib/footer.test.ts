@@ -57,6 +57,14 @@ assert.ok(
   "footer must include a small Amazon link",
 );
 assert.ok(
+  footer.includes('href="https://reviews.projectsixxx.com"') && footer.includes("Reviews"),
+  "footer must include a visible Reviews link to the house reviews site",
+);
+assert.ok(
+  !footer.includes("hornshalosshop.myshopify.com"),
+  "footer must not link the retired Shopify host",
+);
+assert.ok(
   footer.includes("AMAZON_ASSOCIATE_LINE") && footer.includes("footer-amazon-disclosure"),
   "footer must show the Amazon Associate disclosure next to the Amazon link",
 );

@@ -10,6 +10,7 @@ import {
 } from "@/config/affiliates";
 import { productsInCategory } from "@/lib/affiliates/store";
 import { EmailCapture } from "@/components/EmailCapture";
+import { shareMetadata } from "@/lib/seo";
 
 type Props = { params: Promise<{ category: string }> };
 
@@ -21,7 +22,14 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { category } = await params;
   const cat = categoryBySlug(category);
   if (!cat) return { title: "Shop" };
-  return { title: cat.seoTitle, description: cat.seoDescription };
+  return {
+    title: cat.seoTitle,
+    description: cat.seoDescription,
+    ...shareMetadata(`/shop/${cat.slug}`, {
+      title: cat.seoTitle,
+      description: cat.seoDescription,
+    }),
+  };
 }
 
 export default async function ShopCategoryPage({ params }: Props) {

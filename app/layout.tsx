@@ -4,7 +4,7 @@ import { Analytics } from "@vercel/analytics/next";
 import { site } from "@/config/site";
 import { Header } from "@/components/Header";
 import { Footer } from "@/components/Footer";
-import { shareMetadata } from "@/lib/seo";
+import { SHARE_IMAGE, SHARE_IMAGE_PATH } from "@/lib/seo";
 import "./globals.css";
 
 const cormorant = Cormorant_Garamond({
@@ -24,10 +24,6 @@ const plex = IBM_Plex_Sans({
 
 
 const defaultTitle = `${site.name} — ${site.mood}`;
-const homeShare = shareMetadata("/", {
-  title: defaultTitle,
-  description: site.description,
-});
 
 export const metadata: Metadata = {
   metadataBase: new URL(`https://${site.domain}`),
@@ -36,13 +32,17 @@ export const metadata: Metadata = {
     template: `%s — ${site.name}`,
   },
   description: site.description,
-  alternates: homeShare.alternates,
   openGraph: {
-    ...homeShare.openGraph,
+    type: "website",
     siteName: site.name,
     locale: "en_US",
+    images: [SHARE_IMAGE],
   },
-  twitter: homeShare.twitter,
+  twitter: {
+    card: "summary_large_image",
+    site: "@horns_halos_619",
+    images: [SHARE_IMAGE_PATH],
+  },
   verification: {
     google: "gyXQTr7AzMIDkSVuWKw23dD_1QyqJ_fduppUTNMDo14",
     other: { "p:domain_verify": "1d7384e3ca0a063c89de014eb97831e4" },
